@@ -1522,8 +1522,10 @@
         { tag: 'oyun', title: 'Proje Üç', desc: 'Kısa ve net bir açıklama ekle.', details: 'Tarayıcıda çalışan ufak oyun denemeleri ve mekanik testleri.', stack: ['Canvas', 'Web Audio'], url: '#' },
         { tag: 'deney', title: 'Proje Dört', desc: 'Burası yeni denemelerin için.', details: 'Bozup yeniden yaparken ortaya çıkan fikirler ve prototipler.', stack: ['Deney'], url: '#' }
       ],
-      /* Diğer hizmetler / alt alan adları — çevrim içi durumu otomatik kontrol edilir (varsayılan no-cors, konsol hatasız).
-         İsteğe bağlı: cors: true (sunucuda CORS başlığı varsa HTTP 5xx kontrolü yapar), probe (özel URL), probeImg (favicon/logo URL), status ('online'|'offline') */
+      /* Diğer hizmetler / alt alan adları — çevrim içi durumu otomatik kontrol edilir.
+         Cloudflare Worker kullanıyorsan statusApi: '/api/status' vererek CORS/CORP takılmadan sunucudan kontrol edebilirsin.
+         Hizmet bazlı isteğe bağlı: cors: true, probe (özel URL), probeImg (favicon/logo URL), status ('online'|'offline') */
+      statusApi: '/api/status',
       services: [
         { name: 'NeedIt', host: 'needit.refe33d.space', desc: 'İhtiyaçlarını tek yerden takip et.', descEn: 'Track everything you need in one place.', url: 'https://needit.refe33d.space' }
       ],
@@ -2298,6 +2300,28 @@
       const isRel = typeof target === 'string' && target.startsWith('/');
       if (!realUrl(target) && !isRel) return { state: 'offline', ms: null };
       const t0 = performance.now();
+      const api = (CFG.statusApi || '').trim();
+      const canApi = api && !isRel && (api.startsWith('http') || location.protocol === 'http:' || location.protocol === 'https:');
+      if (canApi) {
+        const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        const tm = setTimeout(() => { if (ctrl) ctrl.abort() }, 6000);
+        let fallback = false;
+        try {
+          const sep = api.includes('?') ? '&' : '?';
+          const r = await fetch(api + sep + 'url=' + encodeURIComponent(target), { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
+          clearTimeout(tm);
+          if (r.status === 404) { fallback = true }
+          else if (!r.ok) return { state: 'offline', ms: null };
+          else {
+            const d = await r.json();
+            const ok = !!d.online;
+            return { state: ok ? 'online' : 'offline', ms: ok ? (Number.isFinite(d.ms) ? Math.round(d.ms) : Math.max(1, Math.round(performance.now() - t0))) : null };
+          }
+        } catch (_) {
+          clearTimeout(tm);
+          if (!fallback) return { state: 'offline', ms: null };
+        }
+      }
       if (svc.probeImg) {
         return new Promise(resolve => {
           const img = new Image();

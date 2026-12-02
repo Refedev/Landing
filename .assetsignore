@@ -1,0 +1,12 @@
+# Cloudflare Static Assets olarak yayınlanmaması gereken dosyalar
+src/
+wrangler.jsonc
+wrangler.toml
+package.json
+package-lock.json
+node_modules/
+.git/
+.gitignore
+.assetsignore
+*.md
+*.log

@@ -1,0 +1,13 @@
+{
+  // Cloudflare Workers + Static Assets yapılandırması
+  // "name" alanını Cloudflare panelindeki Worker adınla aynı yapabilirsin.
+  "name": "refe33d-landing",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  }
+}
