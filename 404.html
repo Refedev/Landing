@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — refe33d</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1b1bff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap"
+    rel="stylesheet">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231b1bff'/%3E%3Ctext x='50' y='70' font-size='58' font-family='Arial Black,Impact,sans-serif' font-weight='900' fill='%23ffe600' text-anchor='middle'%3E33%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #1b1bff;
+      --t: #ffe600;
+      --sh: #000;
+      --disp: "Archivo Black", "Arial Black", "Arial Bold", Impact, "Helvetica Neue", sans-serif;
+      --ser: "Newsreader", Georgia, "Times New Roman", serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      background: var(--bg);
+      color: #fff;
+      font: 17px/1.6 var(--ser);
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background .4s;
+      background-image: radial-gradient(rgba(255, 255, 255, .14) 1.3px, transparent 1.6px);
+      background-size: 20px 20px
+    }
+
+    a {
+      color: inherit
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px
+    }
+
+    .cur {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 20000;
+      opacity: 0;
+      transition: opacity .18s;
+      will-change: transform
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+
+      html.custom-cursor,
+      html.custom-cursor * {
+        cursor: none !important
+      }
+
+      html.custom-cursor input {
+        cursor: text !important
+      }
+
+      .cur {
+        display: block
+      }
+
+      .cur.on {
+        opacity: 1
+      }
+
+      .cur.hide {
+        opacity: 0
+      }
+
+      .cur-dot::after {
+        content: "";
+        display: block;
+        width: 10px;
+        height: 10px;
+        margin: -5px 0 0 -5px;
+        border-radius: 50%;
+        background: var(--t);
+        border: 2px solid #000;
+        transition: transform .14s ease, background .25s
+      }
+
+      .cur-ring::after {
+        content: "";
+        display: block;
+        width: 34px;
+        height: 34px;
+        margin: -17px 0 0 -17px;
+        border-radius: 50%;
+        border: 2.5px solid #000;
+        box-shadow: 0 0 0 1.5px var(--t);
+        transition: transform .18s cubic-bezier(.2, .9, .3, 1), background .18s, box-shadow .25s
+      }
+
+      .cur-ring.hv::after {
+        transform: scale(1.45);
+        background: rgba(255, 255, 255, .14)
+      }
+
+      .cur-dot.hv::after {
+        transform: scale(.7)
+      }
+
+      .cur-ring.dn::after {
+        transform: scale(.78)
+      }
+
+      .cur-dot.dn::after {
+        transform: scale(1.35)
+      }
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(48px, 8vw, 96px) clamp(18px, 5vw, 64px);
+      overflow-x: clip
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 6px 12px;
+      background: #000;
+      color: #fff;
+      border: 3px solid #000;
+      box-shadow: 4px 4px 0 var(--t);
+      font: 700 13px/1.2 var(--mono);
+      margin-bottom: 1.4rem
+    }
+
+    .badge span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--t)
+    }
+
+    #code {
+      position: relative;
+      font: 900 clamp(5rem, 24vw, 18rem)/.9 var(--disp);
+      font-synthesis: none;
+      letter-spacing: -.05em;
+      white-space: nowrap;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer
+    }
+
+    .l {
+      display: inline-block;
+      text-shadow: .045em .045em 0 var(--sh);
+      transition: transform .4s cubic-bezier(.2, .9, .3, 1)
+    }
+
+    .l.n {
+      color: var(--t);
+      transition: transform .4s cubic-bezier(.2, .9, .3, 1), color .4s
+    }
+
+    .l:hover,
+    .l.g {
+      animation: gl .35s steps(3)
+    }
+
+    @keyframes gl {
+      0% {
+        text-shadow: 6px 0 #ff2bd6, -6px 0 #00e5ff
+      }
+
+      50% {
+        text-shadow: -8px 3px #ff2bd6, 8px -3px #00e5ff
+      }
+
+      100% {
+        text-shadow: .045em .045em 0 var(--sh)
+      }
+    }
+
+    html.no-motion .l,
+    html.no-motion .l.n {
+      transition: none
+    }
+
+    html.no-motion .l:hover,
+    html.no-motion .l.g,
+    html.no-motion #tape {
+      animation: none
+    }
+
+    #msg {
+      margin-top: 1.2rem;
+      font-size: clamp(1.15rem, 2.8vw, 1.7rem);
+      font-style: italic;
+      max-width: 34em
+    }
+
+    #sub {
+      margin-top: .5rem;
+      font: 14px/1.5 var(--mono);
+      opacity: .85
+    }
+
+    .act {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 2rem
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font: 700 16px/1.15 var(--ser);
+      color: #000;
+      background: var(--t);
+      border: 3px solid #000;
+      padding: 10px 18px;
+      box-shadow: 5px 5px 0 var(--sh);
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s, background .25s
+    }
+
+    .btn:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0 var(--sh)
+    }
+
+    .btn:active {
+      transform: translate(5px, 5px);
+      box-shadow: 0 0 0 var(--sh)
+    }
+
+    .btn-alt {
+      background: #fff;
+      color: #000
+    }
+
+    .mini-term {
+      margin-top: 2.2rem;
+      max-width: 460px;
+      background: #050505;
+      border: 3px solid var(--t);
+      box-shadow: 7px 7px 0 var(--sh);
+      font: 14px/1.5 var(--mono)
+    }
+
+    .mt-out {
+      padding: 10px 12px;
+      max-height: 110px;
+      overflow: auto;
+      white-space: pre-wrap;
+      color: #d6d6e0
+    }
+
+    .mt-in {
+      display: flex;
+      gap: 8px;
+      padding: 8px 12px;
+      border-top: 1px solid #333
+    }
+
+    .mt-in span {
+      color: var(--t)
+    }
+
+    .mt-in input {
+      flex: 1;
+      min-width: 0;
+      background: none;
+      border: 0;
+      outline: 0;
+      color: #fff;
+      font: inherit;
+      font-size: 15px
+    }
+
+    .tape {
+      background: var(--t);
+      color: #000;
+      transform: rotate(-1.5deg);
+      margin: 1rem -4vw 2rem;
+      border-block: 4px solid #000;
+      overflow: hidden;
+      padding: .25em 0;
+      font: 900 clamp(1.4rem, 4.5vw, 2.8rem)/1.1 var(--disp);
+      font-synthesis: none;
+      letter-spacing: -.03em;
+      transition: background .4s
+    }
+
+    #tape {
+      display: flex;
+      width: max-content;
+      animation: mq 24s linear infinite
+    }
+
+    .grp {
+      display: flex;
+      gap: 1.5rem;
+      padding-right: 1.5rem;
+      white-space: nowrap
+    }
+
+    @keyframes mq {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="cur-ring" class="cur cur-ring" aria-hidden="true"></div>
+  <div id="cur-dot" class="cur cur-dot" aria-hidden="true"></div>
+
+  <main>
+    <div class="badge"><span aria-hidden="true"></span>refe33d.space / 404</div>
+    <h1 id="code" aria-label="404"></h1>
+    <p id="msg"></p>
+    <p id="sub"></p>
+    <div class="act">
+      <a class="btn" id="home" href="./"></a>
+      <button class="btn btn-alt" id="back" type="button"></button>
+    </div>
+    <div class="mini-term">
+      <div class="mt-out" id="out" role="log" aria-live="polite"></div>
+      <label class="mt-in"><span>$</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false"
+          aria-label="Komut"></label>
+    </div>
+  </main>
+
+  <div class="tape" aria-hidden="true">
+    <div id="tape"></div>
+  </div>
+
+  <script>
+    const THEMES = [
+      { bg: '#1b1bff', t: '#ffe600', sh: '#000' },
+      { bg: '#e02a12', t: '#ffffff', sh: '#000' },
+      { bg: '#0a7d4b', t: '#ff9ed2', sh: '#000' },
+      { bg: '#7a1dff', t: '#7dffc4', sh: '#000' },
+      { bg: '#0c0c10', t: '#c8ff00', sh: '#303042' }
+    ];
+    const $ = s => document.querySelector(s);
+    const root = document.documentElement;
+    function h(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e }
+
+    let lang = 'tr';
+    try { if (localStorage.getItem('r33-lang') === 'en') lang = 'en' } catch (_) { }
+    root.lang = lang;
+
+    const TXT = lang === 'en' ? {
+      msg: 'This page got lost. Maybe it never existed.',
+      sub: 'route: ' + location.pathname,
+      home: '← back to home',
+      back: 'go back',
+      tape: ['404', 'wrong turn', 'nothing here', 'refe33d.space'],
+      hi: 'lost? try: home, theme, back',
+      help: 'commands: home, theme, back, help',
+      notFound: n => 'not found: ' + n + ' (try "home")'
+    } : {
+      msg: 'Bu sayfa kaybolmuş. Belki de hiç yoktu.',
+      sub: 'yol: ' + location.pathname,
+      home: '← ana sayfaya dön',
+      back: 'geri git',
+      tape: ['404', 'yanlış yol', 'burada bir şey yok', 'refe33d.space'],
+      hi: 'kayboldun mu? dene: ana, tema, geri',
+      help: 'komutlar: ana, tema, geri, yardim',
+      notFound: n => 'bulunamadı: ' + n + ' ("ana" yazabilirsin)'
+    };
+
+    $('#msg').textContent = TXT.msg;
+    $('#sub').textContent = TXT.sub;
+    $('#home').textContent = TXT.home;
+    $('#back').textContent = TXT.back;
+    $('#back').addEventListener('click', () => { if (history.length > 1) history.back(); else location.href = './' });
+
+    let ti = 0;
+    function applyTheme(idx) {
+      ti = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
+      const th = THEMES[ti];
+      root.style.setProperty('--bg', th.bg);
+      root.style.setProperty('--t', th.t);
+      root.style.setProperty('--sh', th.sh || '#000');
+      $('meta[name="theme-color"]').content = th.bg;
+      try { localStorage.setItem('r33-theme', String(ti)) } catch (_) { }
+    }
+    try { const s = localStorage.getItem('r33-theme'); if (s != null && s !== '' && Number.isFinite(+s)) applyTheme(+s) } catch (_) { }
+
+    let motionOn = true;
+    try { if (localStorage.getItem('r33-motion') === '0') { motionOn = false; root.classList.add('no-motion') } } catch (_) { }
+
+    const codeEl = $('#code'), L = [];
+    [...'404'].forEach((ch, i) => {
+      const s = h('span', 'l' + (i === 1 ? ' n' : ''), ch);
+      s.setAttribute('aria-hidden', 'true');
+      codeEl.append(s); L.push(s);
+    });
+    codeEl.addEventListener('click', () => applyTheme(ti + 1));
+    setInterval(() => {
+      if (!motionOn) return;
+      const l = L[Math.floor(Math.random() * L.length)];
+      l.classList.add('g'); setTimeout(() => l.classList.remove('g'), 400);
+    }, 2400);
+
+    addEventListener('pointermove', e => {
+      if (!motionOn) return;
+      const r = codeEl.getBoundingClientRect(), R = Math.min(240, innerWidth * .4);
+      for (const l of L) {
+        const ax = r.left + l.offsetLeft + l.offsetWidth / 2, ay = r.top + l.offsetTop + l.offsetHeight / 2;
+        const dx = ax - e.clientX, dy = ay - e.clientY, d = Math.hypot(dx, dy) || 1;
+        if (d < R) { const f = 1 - d / R; l.style.transform = 'translate(' + (dx / d * f * R * .5) + 'px,' + (dy / d * f * R * .5) + 'px) rotate(' + (dx / d * f * 26) + 'deg)' }
+        else l.style.transform = '';
+      }
+    }, { passive: true });
+    root.addEventListener('pointerleave', () => L.forEach(l => l.style.transform = ''));
+
+    function grp() { const d = h('div', 'grp'); for (let i = 0; i < 4; i++)TXT.tape.forEach(w => d.append(h('span', '', w + ' *'))); return d }
+    $('#tape').append(grp(), grp());
+
+    /* mini terminal */
+    const out = $('#out'), inp = $('#cmd');
+    function print(m) { out.append(h('div', '', m)); out.scrollTop = out.scrollHeight }
+    print(TXT.hi);
+    inp.addEventListener('keydown', e => {
+      if (e.key !== 'Enter') return;
+      const raw = inp.value.trim(); inp.value = '';
+      if (!raw) return;
+      print('$ ' + raw);
+      const c = raw.toLowerCase();
+      if (c === 'ana' || c === 'home' || c === 'cd ..' || c === 'cd /') location.href = './';
+      else if (c === 'geri' || c === 'back') { if (history.length > 1) history.back(); else location.href = './' }
+      else if (c === 'tema' || c === 'theme') { applyTheme(ti + 1); print('ok.') }
+      else if (c === 'help' || c === 'yardim') print(TXT.help);
+      else print(TXT.notFound(raw));
+    });
+
+    /* özel imleç */
+    const curDot = $('#cur-dot'), curRing = $('#cur-ring');
+    const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    let mx = -100, my = -100, rx = -100, ry = -100, curOn = false, curGoing = false;
+    function curStep() {
+      rx += (mx - rx) * .22; ry += (my - ry) * .22;
+      if (Math.abs(mx - rx) < .2 && Math.abs(my - ry) < .2) { rx = mx; ry = my; curGoing = false }
+      else requestAnimationFrame(curStep);
+      curRing.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
+    }
+    if (canHover) {
+      const hide = () => { curDot.classList.remove('on', 'dn'); curRing.classList.remove('on', 'dn'); curOn = false };
+      addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+        mx = e.clientX; my = e.clientY;
+        if (!curOn) { curOn = true; rx = mx; ry = my; root.classList.add('custom-cursor'); curDot.classList.add('on'); curRing.classList.add('on'); curRing.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)' }
+        curDot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
+        if (!curGoing) { curGoing = true; requestAnimationFrame(curStep) }
+        const ok = !!(e.target && e.target.closest);
+        const isIn = ok && !!e.target.closest('input');
+        curDot.classList.toggle('hide', isIn); curRing.classList.toggle('hide', isIn);
+        const hv = !isIn && ok && !!e.target.closest('a,button,#code');
+        curDot.classList.toggle('hv', hv); curRing.classList.toggle('hv', hv);
+      }, { passive: true });
+      addEventListener('pointerdown', e => {
+        if (e.pointerType === 'touch') { hide(); root.classList.remove('custom-cursor'); return }
+        if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+        curDot.classList.add('dn'); curRing.classList.add('dn');
+      }, { passive: true });
+      const up = e => { if (e.pointerType === 'mouse' || e.pointerType === 'pen') { curDot.classList.remove('dn'); curRing.classList.remove('dn') } };
+      addEventListener('pointerup', up, { passive: true });
+      addEventListener('pointercancel', up, { passive: true });
+      root.addEventListener('pointerleave', hide);
+      addEventListener('blur', hide);
+    }
+  </script>
+</body>
+
+</html>
