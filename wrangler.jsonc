@@ -3,7 +3,18 @@
   // "name" alanını Cloudflare panelindeki Worker adınla aynı yapabilirsin.
   "name": "refe33d-landing",
   "main": "src/worker.js",
-  "compatibility_date": "2026-12-01",
+  "compatibility_date": "2026-12-02",
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    }
+  },
   "assets": {
     "directory": ".",
     "binding": "ASSETS",

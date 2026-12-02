@@ -651,7 +651,6 @@
     .gh-stat span {
       font: 700 12px/1.2 var(--mono);
       color: var(--t);
-      text-transform: uppercase;
       letter-spacing: .04em
     }
 
@@ -744,7 +743,6 @@
 
     .thx-role {
       font: 700 11px/1.1 var(--mono);
-      text-transform: uppercase;
       letter-spacing: .04em;
       padding: 3px 8px;
       background: var(--t);
@@ -1510,24 +1508,24 @@
     const CFG = {
       name: 'refe33d',
       status: 'yeni bir şeyler kurcalıyorum',
-      roles: ['projeler geliştiriyorum', 'bir şeyleri bozup yeniden yapıyorum', 'kural tanımıyorum'],
+      roles: ['Sisteme bakıyorum', 'projeler geliştiriyorum', 'bir şeyleri bozup yeniden yapıyorum', 'kararlıyım'],
       bio: 'Merhaba, ben refe33d. Buraya kendin hakkında iki cümle yaz.',
       email: 'me@refe33d.space',
-      tape: ['kural yok', 'sadece kod', 'refe33d.space', 'boz', 'yeniden yap'],
+      tape: ['disiplin', 'sadece kod', 'refe33d.space', 'boz', 'yeniden yap'],
       /* GitHub kullanıcı adını yazarsan repoların otomatik kart olur. Boş bırakırsan kapalı kalır. */
       github: { user: 'Refedev', limit: 4 },
       projects: [
         { tag: 'web', title: 'Proje Bir', desc: 'Projenin ne yaptığını tek cümleyle anlat.', details: 'Bu proje henüz hazırlanıyor. Yayına alındığında canlı bağlantısı ve kısa teknik notları burada olacak.', stack: ['HTML', 'CSS', 'JS'], url: '#' },
-        { tag: 'araç', title: 'Proje İki', desc: 'Hangi sorunu çözdüğünü yaz.', details: 'Küçük ama iş bitiren araçlar için detay notlarını buraya ekleyebilirsin.', stack: ['CLI', 'Otomasyon'], url: '#' },
+        { tag: 'araç', title: 'Proje 2', desc: 'Hangi sorunu çözdüğünü yaz.', details: 'Küçük ama iş bitiren araçlar için detay notlarını buraya ekleyebilirsin.', stack: ['CLI', 'Otomasyon'], url: '#' },
         { tag: 'oyun', title: 'Proje Üç', desc: 'Kısa ve net bir açıklama ekle.', details: 'Tarayıcıda çalışan ufak oyun denemeleri ve mekanik testleri.', stack: ['Canvas', 'Web Audio'], url: '#' },
         { tag: 'deney', title: 'Proje Dört', desc: 'Burası yeni denemelerin için.', details: 'Bozup yeniden yaparken ortaya çıkan fikirler ve prototipler.', stack: ['Deney'], url: '#' }
       ],
-      /* Diğer hizmetler / alt alan adları — çevrim içi durumu otomatik kontrol edilir.
-         Cloudflare Worker kullanıyorsan statusApi: '/api/status' vererek CORS/CORP takılmadan sunucudan kontrol edebilirsin.
+      /* Diğer hizmetler / alt alan adları — çevrim içi durumu Cloudflare Worker (/api/status) üzerinden gerçek HTTP koduyla kontrol edilir.
          Hizmet bazlı isteğe bağlı: cors: true, probe (özel URL), probeImg (favicon/logo URL), status ('online'|'offline') */
       statusApi: '/api/status',
+      statusFallback: 'https://www.refe33d.space/api/status',
       services: [
-        { name: 'NeedIt', host: 'needit.refe33d.space', desc: 'İhtiyaçlarını tek yerden takip et.', descEn: 'Track everything you need in one place.', url: 'https://needit.refe33d.space' }
+        { name: 'needit', host: 'needit.refe33d.space', desc: 'Tüm ihtiyaçlarını tek yerden takip et.', descEn: 'Track everything you need in one place.', url: 'https://needit.refe33d.space' }
       ],
       stack: [
         { name: 'HTML / CSS', cat: 'web', note: 'Tek dosyada bile sıfırdan arayüz kurmayı severim.', noteEn: 'I love crafting interfaces from scratch, even in a single file.' },
@@ -1732,13 +1730,13 @@
     };
     const TYP_SAMPLES = {
       tr: [
-        'kural yok sadece kod yaz boz ve yeniden yap',
+        'disiplin sadece kod yaz boz ve yeniden yap',
         'hizli sade ve keyifli arayuzler her zaman kazanir',
         'kartlari tut firlat carpistir sonra tek tikla topla',
         'bir fikri denemek mukemmel plani beklemekten iyidir'
       ],
       en: [
-        'no rules just code break things and build them better',
+        'dicipline just code break things and build them better',
         'fast crisp and playful interfaces always stand out',
         'grab the cards toss them around then gather them back',
         'shipping a small experiment beats waiting for perfection'
@@ -2254,7 +2252,7 @@
 
     /* diğer hizmetler / sayfalar (canlı çevrim içi / çevrim dışı kontrolü) */
     const svcList = Array.isArray(CFG.services) ? CFG.services : [];
-    const svcState = svcList.map(s => ({ state: (s.status === 'online' || s.status === 'offline') ? s.status : 'checking', ms: null }));
+    const svcState = svcList.map(s => ({ state: (s.status === 'online' || s.status === 'offline') ? s.status : 'checking' }));
     let svcRunId = 0;
     function hostOf(s) {
       if (s.host) return s.host;
@@ -2266,15 +2264,13 @@
       if (!svcList.length) { sec.hidden = true; return }
       sec.hidden = false;
       svcList.forEach((s, i) => {
-        const st = svcState[i] || { state: 'checking', ms: null };
+        const st = svcState[i] || { state: 'checking' };
         const cls = st.state === 'online' ? 'svc is-on' : (st.state === 'offline' ? 'svc is-off' : 'svc is-chk');
         const card = h('article', cls);
         const top = h('div', 'svc-top');
         top.append(h('span', 'svc-host', hostOf(s)));
         const badge = h('span', 'svc-stat');
-        const stLbl = st.state === 'online'
-          ? t('svcOnline') + (st.ms != null ? ' · ' + st.ms + 'ms' : '')
-          : (st.state === 'offline' ? t('svcOffline') : t('svcChecking'));
+        const stLbl = st.state === 'online' ? t('svcOnline') : (st.state === 'offline' ? t('svcOffline') : t('svcChecking'));
         badge.append(h('span', 'sdot'), document.createTextNode(stLbl));
         top.append(badge);
         card.append(top, h('strong', 'svc-name', s.name));
@@ -2294,75 +2290,69 @@
         grid.append(card);
       });
     }
+    async function queryStatusApi(endpoint, target) {
+      const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      const tm = setTimeout(() => { if (ctrl) ctrl.abort() }, 6000);
+      try {
+        const sep = endpoint.includes('?') ? '&' : '?';
+        const r = await fetch(endpoint + sep + 'url=' + encodeURIComponent(target), { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
+        clearTimeout(tm);
+        if (r.status === 404) return null;
+        if (!r.ok) return { state: 'offline' };
+        const d = await r.json();
+        return { state: d && d.online ? 'online' : 'offline' };
+      } catch (_) {
+        clearTimeout(tm);
+        return { state: 'offline' };
+      }
+    }
     async function probeService(svc) {
-      if (svc.status === 'online' || svc.status === 'offline') return { state: svc.status, ms: null };
+      if (svc.status === 'online' || svc.status === 'offline') return { state: svc.status };
       const target = svc.probe || svc.url;
       const isRel = typeof target === 'string' && target.startsWith('/');
-      if (!realUrl(target) && !isRel) return { state: 'offline', ms: null };
-      const t0 = performance.now();
-      const api = (CFG.statusApi || '').trim();
-      const canApi = api && !isRel && (api.startsWith('http') || location.protocol === 'http:' || location.protocol === 'https:');
-      if (canApi) {
-        const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
-        const tm = setTimeout(() => { if (ctrl) ctrl.abort() }, 6000);
-        let fallback = false;
-        try {
-          const sep = api.includes('?') ? '&' : '?';
-          const r = await fetch(api + sep + 'url=' + encodeURIComponent(target), { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
-          clearTimeout(tm);
-          if (r.status === 404) { fallback = true }
-          else if (!r.ok) return { state: 'offline', ms: null };
-          else {
-            const d = await r.json();
-            const ok = !!d.online;
-            return { state: ok ? 'online' : 'offline', ms: ok ? (Number.isFinite(d.ms) ? Math.round(d.ms) : Math.max(1, Math.round(performance.now() - t0))) : null };
-          }
-        } catch (_) {
-          clearTimeout(tm);
-          if (!fallback) return { state: 'offline', ms: null };
-        }
-      }
+      if (!realUrl(target) && !isRel) return { state: 'offline' };
       if (svc.probeImg) {
         return new Promise(resolve => {
           const img = new Image();
           let done = false;
-          const fin = ok => {
-            if (done) return; done = true; clearTimeout(tm);
-            resolve({ state: ok ? 'online' : 'offline', ms: ok ? Math.max(1, Math.round(performance.now() - t0)) : null });
-          };
+          const fin = ok => { if (done) return; done = true; clearTimeout(tm); resolve({ state: ok ? 'online' : 'offline' }) };
           const tm = setTimeout(() => { img.src = ''; fin(false) }, 5000);
           img.onload = () => fin(true);
           img.onerror = () => fin(false);
           img.src = svc.probeImg + (svc.probeImg.includes('?') ? '&' : '?') + '_p=' + Date.now();
         });
       }
-      let sameOrigin = isRel;
-      if (!sameOrigin) {
-        try { sameOrigin = new URL(target, location.href).origin === location.origin } catch (_) { }
+      const api = (CFG.statusApi || '').trim();
+      const fb = (CFG.statusFallback || '').trim();
+      const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+      if (!isRel && api) {
+        if (api.startsWith('http') || isHttp) {
+          const res = await queryStatusApi(api, target);
+          if (res) return res;
+        }
+        if (fb && fb !== api) {
+          const res = await queryStatusApi(fb, target);
+          if (res) return res;
+        }
+        return { state: 'offline' };
       }
-      const useCors = !!svc.cors || sameOrigin;
       const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
       const tm = setTimeout(() => { if (ctrl) ctrl.abort() }, 5000);
       try {
-        const r = await fetch(target, {
-          method: 'GET',
-          mode: useCors ? 'cors' : 'no-cors',
-          cache: 'no-store',
-          signal: ctrl ? ctrl.signal : undefined
-        });
+        const r = await fetch(target, { method: 'GET', mode: 'cors', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
         clearTimeout(tm);
-        const ok = useCors ? (r.status < 500) : true;
-        return { state: ok ? 'online' : 'offline', ms: ok ? Math.max(1, Math.round(performance.now() - t0)) : null };
+        const ok = (r.status >= 200 && r.status < 400) || r.status === 401 || r.status === 403;
+        return { state: ok ? 'online' : 'offline' };
       } catch (_) {
         clearTimeout(tm);
-        return { state: 'offline', ms: null };
+        return { state: 'offline' };
       }
     }
     async function checkServices(quiet) {
       if (!svcList.length) return;
       const runId = ++svcRunId;
       svcList.forEach((s, i) => {
-        if (s.status !== 'online' && s.status !== 'offline') svcState[i] = { state: 'checking', ms: null };
+        if (s.status !== 'online' && s.status !== 'offline') svcState[i] = { state: 'checking' };
       });
       renderServices();
       if (!quiet) { sfx.tap(); showToast(t('svcRefreshed')) }
@@ -2763,8 +2753,8 @@
     const doSvc = () => {
       if (!svcList.length) return print('-');
       svcList.forEach((s, i) => {
-        const st = svcState[i] || { state: 'checking', ms: null };
-        const tag = st.state === 'online' ? '[ONLINE' + (st.ms != null ? ' ' + st.ms + 'ms' : '') + ']' : (st.state === 'offline' ? '[OFFLINE]' : '[...]');
+        const st = svcState[i] || { state: 'checking' };
+        const tag = st.state === 'online' ? '[online]' : (st.state === 'offline' ? '[offline]' : '[...]');
         print(tag + ' ' + s.name + ' (' + hostOf(s) + ')', st.state === 'online' ? s.url : null);
       });
     };

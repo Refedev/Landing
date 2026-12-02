@@ -12,7 +12,8 @@ function json(data, status = 200) {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'no-store'
+      'Cache-Control': 'no-store',
+      'Access-Control-Allow-Origin': '*'
     }
   });
 }
@@ -20,7 +21,6 @@ function json(data, status = 200) {
 async function pingTarget(url) {
   const ctrl = new AbortController();
   const tm = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
-  const t0 = Date.now();
   try {
     let res = await fetch(url, {
       method: 'HEAD',
@@ -39,15 +39,11 @@ async function pingTarget(url) {
     }
     try { await res.body?.cancel(); } catch (_) { }
     clearTimeout(tm);
-    const online = res.status >= 200 && res.status < 500;
-    return {
-      online,
-      status: res.status,
-      ms: online ? Math.max(1, Date.now() - t0) : null
-    };
+    const online = (res.status >= 200 && res.status < 400) || res.status === 401 || res.status === 403;
+    return { online, status: res.status };
   } catch (_) {
     clearTimeout(tm);
-    return { online: false, status: 0, ms: null };
+    return { online: false, status: 0 };
   }
 }
 
