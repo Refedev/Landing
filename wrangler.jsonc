@@ -3,7 +3,7 @@
   // "name" alanını Cloudflare panelindeki Worker adınla aynı yapabilirsin.
   "name": "refe33d-landing",
   "main": "src/worker.js",
-  "compatibility_date": "2026-12-02",
+  "compatibility_date": "2026-12-15",
   "observability": {
     "enabled": true,
     "logs": {
@@ -15,10 +15,12 @@
       "head_sampling_rate": 0.05
     }
   },
+  // Kalıcı sayaç ve not duvarı için Cloudflare KV bağlamak istersen yorumu kaldırıp namespace id'ni yaz:
+  // "kv_namespaces": [{ "binding": "SITE_KV", "id": "<kv-namespace-id>" }],
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/gh", "/ig", "/needit", "/go/*"]
   }
 }
